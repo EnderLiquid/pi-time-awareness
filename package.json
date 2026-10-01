@@ -28,10 +28,8 @@
     ]
   },
   "peerDependencies": {
-    "@earendil-works/pi-coding-agent": ">=0.84.0"
-  },
-  "dependencies": {
-    "typebox": "^1.1.38"
+    "@earendil-works/pi-coding-agent": ">=0.84.0",
+    "typebox": "*"
   },
   "homepage": "https://github.com/EnderLiquid/pi-time-awareness#readme",
   "bugs": {
