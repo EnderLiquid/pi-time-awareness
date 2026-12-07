@@ -8,9 +8,12 @@ const EMPTY_TOOL_PARAMS = Type.Object({});
 const timeTool = defineTool({
 	name: "time",
 	label: "Time",
-	description: "Get the exact current time in the runtime's local timezone. Use this whenever the precise current moment matters, including when the conversation contains earlier time anchors; do not infer \"now\" from those anchors. Returns a formatted display string and a Unix millisecond timestamp.",
-	promptSnippet: "Get the exact current time in the runtime's local timezone and return a display string plus a Unix millisecond timestamp.",
-	promptGuidelines: ["The system provides a time anchor about once per hour. Call `time` when you need the exact current time; do not infer \"now\" from historical time anchors."],
+	description:
+		"Get the exact current time in the runtime's local timezone. " +
+		"Time anchors are at least an hour apart and serve only as rough references for the current time. " +
+		"Call this tool whenever the exact current time matters, even if a recent anchor is available. " +
+		"Returns `display` (a formatted local time string) and `unixMs` (a Unix timestamp in milliseconds).",
+	promptSnippet: "Get the exact current time.",
 	parameters: EMPTY_TOOL_PARAMS,
 	async execute() {
 		const payload = buildTimeToolPayload(Date.now());
