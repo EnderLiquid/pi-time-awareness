@@ -26,20 +26,20 @@ pi install npm:pi-time-awareness
 pi install git:github.com/EnderLiquid/pi-time-awareness
 ```
 
-## 困境
+## 问题
 
 怎么让模型感知时间？
 
 最简单的办法是直接把时间写进系统提示词。问题在于，时间变化引起的系统提示词变化可能导致缓存失效。历史总是惊人的相似：
 
-- `oh-my-openagent` 系统提示词中每秒刷新的时间，曾导致缓存命中率腰斩（[oh-my-openagent#1970](https://github.com/code-yeongyu/oh-my-openagent/issues/1970)，[Linux.do 原帖](https://linux.do/t/topic/1658684)）；
-- Pi 午夜后系统提示词中的日期变更，使得一名用户的端侧部署大模型不得不在恢复跨天的长会话时花上数十分钟重新预填充（[pi#6621](https://github.com/earendil-works/pi/issues/6621)，Pi 在 0.80.7 通过 [移除原生日期提示](https://github.com/earendil-works/pi/commit/f4e9ca7466b5576090d1093c27fe38d73909f3d2) 修复了该问题）。
+- `oh-my-openagent` 曾每秒更新一次系统提示词里的时间，缓存命中率因此减半（[oh-my-openagent#1970](https://github.com/code-yeongyu/oh-my-openagent/issues/1970)，[Linux.do 原帖](https://linux.do/t/topic/1658684)）。
+- Pi 的系统提示词曾包含当天的日期，过了午夜就会跟着变。有位用户跨天恢复长会话时，光是等本地模型重新预填充就花了几十分钟（[pi#6621](https://github.com/earendil-works/pi/issues/6621)）。Pi 在 0.80.7 版[移除了内置日期提示](https://github.com/earendil-works/pi/commit/f4e9ca7466b5576090d1093c27fe38d73909f3d2)。
 
 另外，这种实现方式只能告知模型当前时间，无法让模型感知会话经历的时间跨度。
 
 另一种办法则向每条用户消息注入时间。这种方式同时解决了缓存和时间跨度感知问题，但仍可能向上下文中注入过多噪音。
 
-## 解法
+## 解决方案
 
 `pi-time-awareness` 通过为 Agent 提供两种互补的时间能力，解决了上述难题：
 

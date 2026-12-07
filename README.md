@@ -34,8 +34,8 @@ How can a model perceive time?
 
 The simplest approach is to put the current time directly into the system prompt. The problem is that changes to the time also change the system prompt, potentially invalidating the prompt cache. History tends to repeat itself:
 
-- A clock refreshed every second in `oh-my-openagent`'s system prompt once cut its cache hit rate in half ([oh-my-openagent#1970](https://github.com/code-yeongyu/oh-my-openagent/issues/1970), [original Linux.do post](https://linux.do/t/topic/1658684)).
-- A date change in Pi's system prompt after midnight forced one user running a model locally to spend tens of minutes waiting for re-prefill when resuming a long session across days ([pi#6621](https://github.com/earendil-works/pi/issues/6621)). Pi fixed this in 0.80.7 by [removing the native date hint](https://github.com/earendil-works/pi/commit/f4e9ca7466b5576090d1093c27fe38d73909f3d2).
+- `oh-my-openagent` used to update the time in its system prompt every second, cutting its cache hit rate in half ([oh-my-openagent#1970](https://github.com/code-yeongyu/oh-my-openagent/issues/1970), [original Linux.do post](https://linux.do/t/topic/1658684)).
+- Pi used to include the current date in its system prompt, so the prompt changed after midnight. When one user resumed a long session the next day, they spent tens of minutes just waiting for their local model to run prefill again ([pi#6621](https://github.com/earendil-works/pi/issues/6621)). Pi [removed the built-in date hint](https://github.com/earendil-works/pi/commit/f4e9ca7466b5576090d1093c27fe38d73909f3d2) in 0.80.7.
 
 Moreover, this approach only tells the model the current time; it does not let the model perceive how much time has elapsed during the session.
 
